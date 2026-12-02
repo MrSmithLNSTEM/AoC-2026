@@ -26,7 +26,6 @@ sortThisList = []
 sortedList = []
 for i in puzzleInput:
     sortThisList.append(i)
-print(sortThisList)
 #sort by our dictionary
 sortedList = sorted(sortThisList, key=samplePattern.index)
 #turn the list around so longest distance comes first
@@ -35,6 +34,5 @@ sortedList.reverse()
 count = sortedList.count('r')
 for i in range(count):
     sortedList.insert(0, sortedList.pop())
-print(sortedList)
 DistanceTo(sortedList)
 
