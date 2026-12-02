@@ -81,8 +81,41 @@ while(len(numTimes)>3):
             index = i
     numTimes.pop(index)
     numNums.pop(index)
-print("\n\nTHE FINAL 3 SMALLEST ARE:")
+print("\n\nTHE 3 SMALLEST ARE:")
 print(numNums)
 print(numTimes)
 product = int(numNums[0]) * int(numNums[1]) * int(numNums[2])
-print("\nWhich Comes out to: " + str(product))
+print("Which Comes out to: " + str(product))
+
+#--------------------------------------CREATED AFTER GOLD STAR TO CLEAN UP V1 -------------------------------------
+#Find Least Common by finding the number of numbers and getting their counts
+numNums = []
+for line in lines: 
+    tempNum = line
+    if tempNum in numNums:
+        continue
+    numNums.append(tempNum)
+
+#find count from both
+numTimes = []
+for i in range(len(numNums)):
+    count = 0
+    for line in lines:
+        if line == numNums[i]:
+            count+=1
+    numTimes.append(count)
+
+#pop from list highest nums
+while(len(numTimes)>3):
+    nextHighest = 100
+    for i in range(len(numNums)):
+        if(numTimes[i]<nextHighest):
+            nextHighest=numTimes[i]
+            index = i
+    numTimes.pop(index)
+    numNums.pop(index)
+print("\nTHE FINAL 3 LARGEST ARE:")
+print(numNums)
+print(numTimes)
+product = int(numNums[0]) * int(numNums[1]) * int(numNums[2])
+print("Which Comes out to: " + str(product) + "\n")
