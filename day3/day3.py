@@ -5,6 +5,7 @@ with open("day3.txt", "r", encoding="utf-8") as file:
 print("Scanning for Tree Squares\n")
 
 
+#checks for squares at 90 degree angles
 def FindSquare():
     global totalTreeCount
     #identify x,y coordinates
@@ -26,7 +27,13 @@ def FindSquare():
                 continue
             elif (lines[x][y]=="#" and lines[x][y+distanceBetween]=="#" and lines[x+distanceBetween][y]=="#" and lines[x+distanceBetween][y+distanceBetween]=="#"):
                 totalTreeCount+=1
+
+
    
+#checks for tilted Squares
+def TiltedSquareCheck():
+    print("Checking for Tilted Squares...\n")
+
 
 
 #find indexes of trees
@@ -37,6 +44,7 @@ for linesIndex, line in enumerate(lines):
                 print(f"Line: {linesIndex+1}, Index: {index}")
                 #run find square function
                 FindSquare()
+                TiltedSquareCheck()
 
 
 print(f"Total Tree Count: {totalTreeCount}")
