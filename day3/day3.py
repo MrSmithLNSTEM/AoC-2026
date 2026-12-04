@@ -51,7 +51,6 @@ def TiltedSquareCheck():
             elif lines[nextLineDown][nextTreeDown] == "#":
                 #if y2 found, break the loop
                 break
-            # print(f"Next Line Down: {nextLineDown}, Next Tree Down: {nextTreeDown}, is {lines[nextLineDown][nextTreeDown]}")
         if lines[x2][y2]=="#":
             if x2 != 0 and y2 != 0:
                 if((x2+(y2-y))<=len(lines)-1):
@@ -61,12 +60,10 @@ def TiltedSquareCheck():
                         print("yes")
                 
 
-        elif nextLineDown+1 > math.ceil(len(lines)/2):
-            break
+        # elif nextLineDown+1 > math.ceil(len(lines)/2):
+        #     break
 
-    
-    #add possible tree to count
-    
+        
 
 #find indexes of trees
 for linesIndex, line in enumerate(lines):
